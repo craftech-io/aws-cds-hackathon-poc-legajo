@@ -1,4 +1,4 @@
-# Catálogo de flujos (FL-001 a FL-138)
+# Catálogo de flujos (FL-001 a FL-139)
 
 Ciento treinta y seis flujos: caminos felices, alternativas, controles de seguridad, flujos solo de consola y, desde la decisión del CTO del 2026-09-26, las superficies públicas (alta propia, cuenta de invitado, leads y landing comercial; ADR-0014 a ADR-0016). Cada flujo es una unidad de prueba: su fila en la matriz de trazabilidad de `docs/test-plan.md` §2 lista las pruebas que lo prueban y `npm run flows:check` falla si un flujo no tiene fila o si una prueba citada no existe.
 
@@ -950,3 +950,10 @@ Diseño en ADR-0014 (palabras y guard), ADR-0016 (rutas, animación, capturas) y
 - Estado esperado: una línea de acceso por pedido, filtrable por `"acceso"`; nunca cuerpo, query string, el id token de `X-Legajo-Auth`, el token del enlace de carga, correos ni teléfonos; ruta y agente sin caracteres de control y truncados; ninguna retención distinta de 14 días declarada en `infra/` ni en `sst.config.ts`.
 - Reglas: `docs/architecture.md` §12 (especificación de observabilidad de las demos, O1 a O3).
 - Prueba: U `packages/bff/src/lib/access-log.test.ts`, `routers/account-blocked.test.ts`, `routers/signup.test.ts`, `routers/isolation.test.ts`, `infra/log-retention.test.ts`. Notas: sin `SR`: la línea se lee en CloudWatch después del despliegue (`docs/architecture.md` §12 "Cómo se leen").
+
+### FL-139 · Eventos de lead al bus compartido de las demos
+- Actores: visitante, invitado público, el operador · Canal: EventBridge (`demos-leads`) · Disparador: la confirmación del correo, la verificación del celular en el enrolamiento, `npm run console:block` y `console:unblock`.
+- Pasos: `finalizeSignup` publica `lead.registrado` con el `sub` de Cognito, el correo, nombre, empresa, cargo, idioma, consentimiento de contacto y su versión y las UTM; el enrolamiento del celular publica `lead.verificado` con el teléfono verificado; el comando de bloqueo publica `cuenta.bloqueada` o `cuenta.desbloqueada`; todo con `Source` `craftech.demos`, `PutEvents` con 2 s y un solo intento, detrás del puerto `LeadEventSender`.
+- Estado esperado: un evento por momento, con la forma del contrato (`packages/shared/src/lead-events.ts`); ninguno para direcciones de `craftech.io` o del simulador de SES, personal, cuentas `guest-NN` ni cuentas de automatización; ninguno en los ingresos siguientes; una falla del bus escribe `LeadEventFailed {type}` sin el correo y el alta, el enrolamiento o el bloqueo siguen; permiso `events:PutEvents` solo sobre `demos-leads`.
+- Reglas: ADR-0015 §6, enmienda del 2026-12-06.
+- Prueba: U `packages/bff/src/leads/events.test.ts`, `scripts/console/block.test.ts`, `infra/lead-events-spec.test.ts`. Notas: sin `SR`: el bus y el consumidor son del proyecto compartido; la llegada a HubSpot la verifica el operador después del despliegue.

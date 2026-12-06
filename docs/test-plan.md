@@ -191,6 +191,7 @@ Generada desde las líneas "Prueba" de `docs/flows-catalog.md`; `npm run flows:c
 | FL-136 | Cuentas de automatización sin SMS | `phone-verification/service.test.ts`, `routers/phone.test.ts`, `qa-driver/signup-fence.test.ts` | — | — | `SC-26/5` | — | `SC-24` y `SC-25` lo ejercen también al ingresar con `guest-test` |
 | FL-137 | Cuenta bloqueada por el operador | `routers/account-blocked.test.ts`, `scripts/console/block.test.ts`, `packages/web/src/views/phone/phone-model.test.ts` | — | — | — | — | sin `SR`: un escenario en `poc` deshabilitaría una cuenta real de Cognito; el script se prueba con dobles (sin llamar a AWS) y el operador lo verifica una vez después del despliegue (`docs/architecture.md` §17 ítem 15) |
 | FL-138 | Registros para investigar un incidente | `packages/bff/src/lib/access-log.test.ts`, `routers/account-blocked.test.ts`, `routers/signup.test.ts`, `routers/isolation.test.ts`, `infra/log-retention.test.ts` | — | — | — | — | sin `SR`: la línea se lee en CloudWatch después del despliegue (`docs/architecture.md` §12 "Cómo se leen") |
+| FL-139 | Eventos de lead al bus compartido de las demos | `packages/bff/src/leads/events.test.ts`, `scripts/console/block.test.ts`, `infra/lead-events-spec.test.ts` | — | — | — | — | sin `SR`: el bus y el consumidor son del proyecto compartido; la llegada a HubSpot la verifica el operador después del despliegue |
 <!-- MATRIX:END -->
 
 ## 3. Pruebas locales

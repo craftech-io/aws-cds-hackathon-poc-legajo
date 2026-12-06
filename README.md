@@ -189,7 +189,9 @@ FORBIDDEN_TERMS="…" npm run lint:forbidden  # the operator's list lives outsid
   account in the act (a server-side mark the BFF reads on every request, even with a token that is still
   valid), disables it in Cognito, revokes its refresh tokens and deletes its SMS-code sessions;
   `npm run console:unblock -- --stage poc --account <username or email>` enables it again. Both run
-  inside `sst shell` with the operator's credentials and print only usernames and counts.
+  inside `sst shell` with the operator's credentials and print only usernames and counts. For an
+  account of the public sign-up they also publish `cuenta.bloqueada` / `cuenta.desbloqueada` to the
+  demos' shared lead-events bus `demos-leads` (best effort; the block stands if the bus fails).
 
 ## Privacy
 
