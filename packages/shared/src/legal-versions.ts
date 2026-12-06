@@ -21,7 +21,7 @@ export type LegalVersions = z.infer<typeof LegalVersions>;
 
 export const LEGAL_VERSIONS: LegalVersions = Object.freeze({
   terms: "2026-11-27",
-  privacy: "2026-11-27",
+  privacy: "2026-12-06",
   contact: "2026-10-02",
 });
 

@@ -37,7 +37,7 @@ interface Registered {
  * and appends an entry here; an existing entry is never edited.
  */
 const REGISTERED: Readonly<Record<TextId, Registered>> = {
-  "privacy-page": { governedBy: "privacy", history: [{ version: "2026-10-02", sha256: "82e50eec0159ffb936a95565e86a68004b5a55d56dd993202e535d22cc108a25" }, { version: "2026-10-04", sha256: "fd539d9257e40519b209b98819202c3fd717d32df81f802a43f471b8c3fbc4b6" }, { version: "2026-11-27", sha256: "4ace133f5cadedb4d44973b30e8b440f5b6a1c72151bfd7db0ba90ba90891d5d" }] },
+  "privacy-page": { governedBy: "privacy", history: [{ version: "2026-10-02", sha256: "82e50eec0159ffb936a95565e86a68004b5a55d56dd993202e535d22cc108a25" }, { version: "2026-10-04", sha256: "fd539d9257e40519b209b98819202c3fd717d32df81f802a43f471b8c3fbc4b6" }, { version: "2026-11-27", sha256: "4ace133f5cadedb4d44973b30e8b440f5b6a1c72151bfd7db0ba90ba90891d5d" }, { version: "2026-12-06", sha256: "723e486f46421ab2b0431f749effb9052b5fafa52d186840f23d5398e490984b" }] },
   "terms-page": { governedBy: "terms", history: [{ version: "2026-10-02", sha256: "c02dc92d10cb55232c660f9f8d155afbf7da854159a713fead435666d0e096f6" }, { version: "2026-11-27", sha256: "3e279ff2812a3076e7c5149b48959d998514551f8f29834bcb7098a1cae3fe81" }] },
   "consent-terms": { governedBy: "terms", history: [{ version: "2026-10-02", sha256: "f96deb2e3af4fdd451ce543fd401d36c1f30618b74ec33650c914d0f756454d3" }, { version: "2026-11-27", sha256: "d697d232c5892fb355b70769236a180aeb59013c7e7c2f20112f9d6325162c50" }] },
   "consent-contact": { governedBy: "contact", history: [{ version: "2026-10-02", sha256: "6b6b7602fcfbe42dfc839cf74d9ecc12a27e064c4f208d20bd70e8ef455f1eec" }] },
@@ -236,7 +236,7 @@ const FROM_GUEST_LIMITS: Readonly<Record<string, number | undefined>> = {
  * backup of the guest prefixes, the longest life of a rate counter (and of the hashed IP in it) and
  * the log retention.
  */
-const RETENTION_IN_INFRA: Readonly<Record<string, number>> = { "world-backup-days": 4, "rate-counter-hours": 48, "log-days": 30 };
+const RETENTION_IN_INFRA: Readonly<Record<string, number>> = { "world-backup-days": 4, "rate-counter-hours": 48, "log-days": 14 };
 
 describe("[FL-089] usage numbers of the legal pages", () => {
   /** `data-limit` key → every value the pages show for it. */

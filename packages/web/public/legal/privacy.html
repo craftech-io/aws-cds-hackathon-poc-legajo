@@ -24,7 +24,7 @@
 <main>
 <section id="es" lang="es" class="doc" aria-labelledby="es-title">
 <h1 id="es-title">Política de privacidad</h1>
-<p class="version"><span>Versión <strong data-legal-version="privacy">2026-11-27</strong></span><span>Vigente desde el <time datetime="2026-11-27">27 de noviembre de 2026</time></span></p>
+<p class="version"><span>Versión <strong data-legal-version="privacy">2026-12-06</strong></span><span>Vigente desde el <time datetime="2026-12-06">6 de diciembre de 2026</time></span></p>
 <p class="summary">Legajo listo es una demo de Craftech que funciona con datos 100 % sintéticos. Esta política explica qué datos tuyos guardamos cuando creás una cuenta para probarla, para qué los usamos, dónde y por cuánto tiempo, y cómo pedir que los corrijamos o los borremos. Se aplica la Ley 25.326 de Protección de los Datos Personales de la Argentina, también si nos visitás desde otro país.</p>
 
 <h2 id="es-controller">1. Quién es responsable</h2>
@@ -44,7 +44,8 @@
 <li>Tus dos <strong>consentimientos</strong> (términos y privacidad; contacto de Craftech), cada uno con la fecha, la versión del texto que aceptaste y el idioma.</li>
 <li>El <strong>idioma</strong> de la página, el <strong>origen de tu visita</strong> (los parámetros UTM y el sitio desde el que llegaste, sin ruta ni parámetros) y las fechas de <strong>alta</strong> y de tu <strong>último ingreso</strong>.</li>
 <li>Si un email de tu cuenta rebota o lo marcás como no deseado, <strong>ese estado</strong>, para no volver a escribirte.</li>
-<li>Datos técnicos para prevenir abusos: tu <strong>dirección IP convertida en un código no reversible</strong>, que guardamos <span data-limit="rate-counter-hours">48</span> horas, y la <strong>cookie técnica del filtro de bots</strong> de la página de alta, que no sirve para seguirte.</li>
+<li>Datos técnicos para prevenir abusos: tu <strong>dirección IP convertida en un código no reversible</strong> para los límites de uso, que guardamos <span data-limit="rate-counter-hours">48</span> horas, y la <strong>cookie técnica del filtro de bots</strong> de la página de alta, que no sirve para seguirte.</li>
+<li><strong>Registros técnicos de seguridad</strong> de cada pedido que hacés a la demo: tu <strong>dirección IP</strong>, tu <strong>navegador</strong>, la <strong>página o función</strong> pedida, el <strong>resultado</strong> y la <strong>fecha</strong>. Los guardamos <span data-limit="log-days">14</span> días.</li>
 </ul>
 <p>Tu registro se guarda recién cuando verificás tu email con el código que te enviamos. Mientras completás el alta, los datos del formulario se guardan <span data-limit="signup-pending-hours">24</span> horas como máximo, y tu contraseña se guarda cifrada solo los segundos que tarda en crearse la cuenta.</p>
 <p>No usamos cookies de publicidad ni herramientas de analítica de terceros. El origen de tu visita queda en el almacenamiento de la pestaña, no en una cookie, hasta que enviás el formulario.</p>
@@ -52,13 +53,13 @@
 <h2 id="es-purpose">3. Para qué los usamos y con qué base</h2>
 <ul>
 <li>Para darte acceso a la demo: crear tu cuenta, verificar tu email, dejarte ingresar y preparar tu estudio ficticio.</li>
-<li>Para que Craftech te contacte por esta solución, solo si lo aceptaste. Cada alta confirmada genera un aviso interno a una casilla de Craftech con los datos del registro.</li>
-<li>Para proteger la demo de abusos: límites de uso, filtro de bots y control de rebotes.</li>
+<li>Para que Craftech te contacte por esta solución, solo si lo aceptaste. Cada alta confirmada genera un aviso interno a una casilla de Craftech con los datos del registro. Si aceptaste el contacto, tu nombre, tu email, tu empresa, tu cargo y, cuando lo verificás, tu celular se cargan en el sistema de contactos comerciales de Craftech (HubSpot), para que el equipo comercial pueda contactarte. Si tu cuenta se bloquea por mal uso, se quitan de ese sistema.</li>
+<li>Para proteger la demo de abusos: límites de uso, filtro de bots, control de rebotes y los registros técnicos de seguridad, que usamos solo para seguridad, prevención de abuso y diagnóstico y no compartimos con terceros salvo obligación legal.</li>
 </ul>
 <p>La base es tu consentimiento (Ley 25.326, art. 5), que das al crear la cuenta. Nunca vendemos ni cedemos tus datos, y no los usamos para publicidad.</p>
 
 <h2 id="es-where">4. Dónde se procesan</h2>
-<p>En Amazon Web Services (AWS), región <code>us-east-1</code> (Virginia del Norte, Estados Unidos), que actúa como encargado del tratamiento por cuenta de Craftech: ahí viven la cuenta (Amazon Cognito), el registro (Amazon DynamoDB), los emails de la cuenta (Amazon SES) y los SMS con el código (Amazon SNS). Esto implica una transferencia internacional de tus datos a los Estados Unidos, que te informamos acá y que aceptás al crear la cuenta.</p>
+<p>En Amazon Web Services (AWS), región <code>us-east-1</code> (Virginia del Norte, Estados Unidos), que actúa como encargado del tratamiento por cuenta de Craftech: ahí viven la cuenta (Amazon Cognito), el registro (Amazon DynamoDB), los emails de la cuenta (Amazon SES) y los SMS con el código (Amazon SNS), y los registros técnicos de seguridad (Amazon CloudWatch). Si aceptaste el contacto, tus datos de contacto también se procesan en HubSpot, el sistema de contactos comerciales de Craftech, que actúa como encargado del tratamiento por cuenta de Craftech. Esto implica una transferencia internacional de tus datos a los Estados Unidos, que te informamos acá y que aceptás al crear la cuenta.</p>
 
 <h2 id="es-retention">5. Cuánto tiempo los guardamos</h2>
 <ul>
@@ -67,7 +68,8 @@
 <li><strong>El estado de rebote o de queja</strong> de tu email: <span data-limit="mail-status-months">24</span> meses desde el último evento.</li>
 <li><strong>La IP convertida en código</strong> y los contadores de límites: <span data-limit="rate-counter-hours">48</span> horas.</li>
 <li><strong>Tu mundo de demo y todo lo que cargaste en él</strong>, incluidos los PDF: hasta que vence (a las <span data-limit="world-idle-hours">24</span> horas sin uso o a las <span data-limit="world-max-hours">72</span> horas de creado, lo que llegue primero) o hasta que pidas el borrado. El respaldo técnico desaparece a más tardar <span data-limit="world-backup-days">4</span> días después.</li>
-<li><strong>Los registros técnicos</strong> (logs): <span data-limit="log-days">30</span> días, sin datos personales.</li>
+<li><strong>Los registros técnicos de seguridad</strong> (logs), con tu dirección IP y tu navegador: <span data-limit="log-days">14</span> días.</li>
+<li><strong>Tus datos de contacto en HubSpot</strong>: mientras se use para que el equipo comercial te contacte; se quitan si retirás el consentimiento de contacto, si pedís el borrado o si tu cuenta se bloquea por mal uso.</li>
 </ul>
 
 <h2 id="es-rights">6. Tus derechos y cómo ejercerlos</h2>
@@ -94,7 +96,7 @@
 
 <section id="en" lang="en" class="doc" aria-labelledby="en-title">
 <h1 id="en-title">Privacy policy</h1>
-<p class="version"><span>Version <strong data-legal-version="privacy">2026-11-27</strong></span><span>In force since <time datetime="2026-11-27">27 November 2026</time></span></p>
+<p class="version"><span>Version <strong data-legal-version="privacy">2026-12-06</strong></span><span>In force since <time datetime="2026-12-06">6 December 2026</time></span></p>
 <p class="summary">Legajo listo is a Craftech demo that runs on 100% synthetic data. This policy explains what data of yours we keep when you create an account to try it, why we use it, where and for how long, and how to ask us to correct or delete it. Argentine Personal Data Protection Law 25,326 applies, also if you visit us from another country.</p>
 
 <h2 id="en-controller">1. Who is responsible</h2>
@@ -114,7 +116,8 @@
 <li>Your two <strong>consents</strong> (terms and privacy; contact from Craftech), each with its date, the version of the text you accepted and the language.</li>
 <li>The <strong>language</strong> of the page, the <strong>origin of your visit</strong> (the UTM parameters and the site you came from, without path or parameters) and the dates of your <strong>sign-up</strong> and of your <strong>last sign-in</strong>.</li>
 <li>If an email of your account bounces or you mark it as unwanted, <strong>that status</strong>, so we do not write to you again.</li>
-<li>Technical data to prevent abuse: your <strong>IP address turned into a code that cannot be reversed</strong>, kept for <span data-limit="rate-counter-hours">48</span> hours, and the <strong>technical cookie of the bot filter</strong> of the sign-up page, which cannot be used to track you.</li>
+<li>Technical data to prevent abuse: your <strong>IP address turned into a code that cannot be reversed</strong> for the usage limits, kept for <span data-limit="rate-counter-hours">48</span> hours, and the <strong>technical cookie of the bot filter</strong> of the sign-up page, which cannot be used to track you.</li>
+<li><strong>Technical security logs</strong> of every request you make to the demo: your <strong>IP address</strong>, your <strong>browser</strong>, the <strong>page or function</strong> requested, the <strong>result</strong> and the <strong>date</strong>. We keep them for <span data-limit="log-days">14</span> days.</li>
 </ul>
 <p>Your record is kept only once you verify your email with the code we send you. While you complete the sign-up, the form data is kept for <span data-limit="signup-pending-hours">24</span> hours at most, and your password is kept encrypted only for the seconds it takes to create the account.</p>
 <p>We use no advertising cookies and no third-party analytics. The origin of your visit stays in the tab's storage, not in a cookie, until you send the form.</p>
@@ -122,13 +125,13 @@
 <h2 id="en-purpose">3. Why we use it and on what basis</h2>
 <ul>
 <li>To give you access to the demo: create your account, verify your email, let you sign in and prepare your fictitious firm.</li>
-<li>For Craftech to contact you about this solution, only if you agreed to it. Every confirmed sign-up sends an internal notice with the record's data to a Craftech mailbox.</li>
-<li>To protect the demo from abuse: usage limits, the bot filter and bounce control.</li>
+<li>For Craftech to contact you about this solution, only if you agreed to it. Every confirmed sign-up sends an internal notice with the record's data to a Craftech mailbox. If you agreed to be contacted, your name, email, company, job title and, once you verify it, your mobile number are loaded into Craftech's sales contact system (HubSpot), so the sales team can contact you. If your account is blocked for misuse, they are removed from that system.</li>
+<li>To protect the demo from abuse: usage limits, the bot filter, bounce control and the technical security logs, which we use only for security, abuse prevention and diagnosis and do not share with third parties unless the law requires it.</li>
 </ul>
 <p>The basis is your consent (Law 25,326, section 5), which you give when you create the account. We never sell or hand over your data, and we do not use it for advertising.</p>
 
 <h2 id="en-where">4. Where it is processed</h2>
-<p>On Amazon Web Services (AWS), region <code>us-east-1</code> (Northern Virginia, United States), which acts as a processor on behalf of Craftech: the account (Amazon Cognito), the record (Amazon DynamoDB), the account emails (Amazon SES) and the SMS with the code (Amazon SNS) live there. This means an international transfer of your data to the United States, which we disclose here and which you accept when you create the account.</p>
+<p>On Amazon Web Services (AWS), region <code>us-east-1</code> (Northern Virginia, United States), which acts as a processor on behalf of Craftech: the account (Amazon Cognito), the record (Amazon DynamoDB), the account emails (Amazon SES) the SMS with the code (Amazon SNS) and the technical security logs (Amazon CloudWatch) live there. If you agreed to be contacted, your contact data is also processed in HubSpot, Craftech's sales contact system, which acts as a processor on behalf of Craftech. This means an international transfer of your data to the United States, which we disclose here and which you accept when you create the account.</p>
 
 <h2 id="en-retention">5. How long we keep it</h2>
 <ul>
@@ -137,7 +140,8 @@
 <li><strong>The bounce or complaint status</strong> of your email: <span data-limit="mail-status-months">24</span> months from the last event.</li>
 <li><strong>The IP turned into a code</strong> and the limit counters: <span data-limit="rate-counter-hours">48</span> hours.</li>
 <li><strong>Your demo world and everything you loaded into it</strong>, PDFs included: until it expires (after <span data-limit="world-idle-hours">24</span> hours without use or <span data-limit="world-max-hours">72</span> hours after it was created, whichever comes first) or until you ask us to delete it. The technical backup is gone at most <span data-limit="world-backup-days">4</span> days later.</li>
-<li><strong>Technical logs</strong>: <span data-limit="log-days">30</span> days, without personal data.</li>
+<li><strong>Technical security logs</strong>, with your IP address and your browser: <span data-limit="log-days">14</span> days.</li>
+<li><strong>Your contact data in HubSpot</strong>: while it is used for the sales team to contact you; it is removed if you withdraw the contact consent, if you ask for deletion or if your account is blocked for misuse.</li>
 </ul>
 
 <h2 id="en-rights">6. Your rights and how to exercise them</h2>
