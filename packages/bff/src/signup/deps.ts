@@ -14,6 +14,7 @@ import { APP_ORIGIN } from "../public-web/deps";
 import { type AddressResolver, type MxResolver, systemAddressResolver, systemMxResolver } from "./bot-checks";
 import { type SignupCognito, createSignupCognito } from "./cognito";
 import { type AsyncInvoker, lambdaAsyncInvoker } from "./invoke";
+import { type LeadEventSender, eventBridgeLeadEvents } from "../leads/events";
 import { type PhoneStore, createPhoneStore } from "../phone-verification/store";
 import { type SmsSender, snsSmsSender } from "../phone-verification/sms";
 import { newPhoneCode } from "../phone-verification/service";
@@ -40,6 +41,8 @@ export interface AccessDeps {
   readonly phones: PhoneStore;
   /** SNS `Publish` to the number in the Lambda; in memory everywhere else. */
   readonly sms: SmsSender;
+  /** The shared bus of lead events (leads/events.ts): best effort, never blocks a sign-up. */
+  readonly leadEvents: LeadEventSender;
   readonly newPhoneCode: () => string;
   readonly cognito: SignupCognito;
   readonly invoker: AsyncInvoker;
@@ -80,6 +83,7 @@ export function defaultAccessDeps(): AccessDeps {
     leads: createLeadStore(client),
     phones: createPhoneStore(client),
     sms: snsSmsSender(),
+    leadEvents: eventBridgeLeadEvents(),
     newPhoneCode,
     cognito: createSignupCognito({ ...auth, callerTag: cognitoCallerTag(subkey("cognito-caller")) }),
     invoker: lambdaAsyncInvoker(),

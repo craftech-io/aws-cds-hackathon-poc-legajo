@@ -27,7 +27,7 @@ import { enrolLead } from "./enrol";
 import type { PhoneCodeRecord } from "./records";
 import { smsText } from "./sms";
 
-export type PhoneDeps = Pick<AccessDeps, "client" | "phones" | "leads" | "invoker" | "sms" | "keys" | "now" | "newUlid" | "newPhoneCode">;
+export type PhoneDeps = Pick<AccessDeps, "client" | "phones" | "leads" | "invoker" | "sms" | "keys" | "now" | "newUlid" | "newPhoneCode" | "leadEvents">;
 
 /** Who asks, all of it from the verified id token (and the viewer's IP of CloudFront). */
 export interface PhoneAccount {

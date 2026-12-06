@@ -56,6 +56,7 @@ import { GuardrailG1 } from "./guardrail";
 import type { LambdaName } from "./iam-capabilities";
 import { lateLinks, links } from "./late-links";
 import { signupGrants } from "./leads";
+import { LEAD_EVENTS_STATEMENTS } from "./lead-events-spec";
 import { SMS_PUBLISH_STATEMENTS } from "./sms-spec";
 import { emailLinks, inboundEmail, simMail } from "./messaging-email";
 import { inboundWhatsApp } from "./messaging-whatsapp";
@@ -142,7 +143,8 @@ export const bff = new sst.aws.Function("Bff", {
     ...bffSignup.link,
   ],
   // SEND_SMS (ADR-0021): Publish to a phone number, never to a topic (infra/sms-spec.ts).
-  permissions: [...mockPermissions("Bff"), ...bffSignup.permissions, ...SMS_PUBLISH_STATEMENTS],
+  // LEAD_EVENTS: PutEvents to the demos' shared bus `demos-leads` only (infra/lead-events-spec.ts).
+  permissions: [...mockPermissions("Bff"), ...bffSignup.permissions, ...SMS_PUBLISH_STATEMENTS, ...LEAD_EVENTS_STATEMENTS],
 });
 
 /** Resource side of MOCK_PLATFORM (infra/mocks.ts). */

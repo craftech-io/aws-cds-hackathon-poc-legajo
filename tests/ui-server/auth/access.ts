@@ -12,6 +12,7 @@ import { notifyLead } from "@legajo/bff/leads/notice/notice";
 import type { MemoryStores } from "@legajo/bff/connector/index";
 import { randomBase32, ulid } from "@legajo/bff/lib/crypto";
 import { createLogger } from "@legajo/bff/lib/log";
+import { memoryLeadEvents } from "@legajo/bff/leads/events";
 import { createLeadStore } from "@legajo/bff/leads/store";
 import { newPhoneCode } from "@legajo/bff/phone-verification/service";
 import { type MemorySmsSender, memorySmsSender } from "@legajo/bff/phone-verification/sms";
@@ -95,6 +96,7 @@ export function createLocalAccess(stores: MemoryStores, poolId: string, appOrigi
     newSignupId: () => randomBase32(26),
     resolveMx: async (domain) => [{ exchange: `mx.${domain}`, priority: 10 }],
     resolveAddresses: async () => ["192.0.2.25"],
+    leadEvents: memoryLeadEvents(),
   };
 
   return {

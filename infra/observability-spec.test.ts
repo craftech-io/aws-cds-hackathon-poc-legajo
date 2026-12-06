@@ -337,7 +337,7 @@ describe("Bff and PublicWeb behind the Router (ADR-0015 §3.1)", () => {
     expect(created).not.toHaveProperty("environment");
   });
 
-  it("Bff: its data, the platform mock, the Router-side secret and the signup grants; it invokes only its five functions and sends only the SMS code", async () => {
+  it("Bff: its data, the platform mock, the Router-side secret and the signup grants; it invokes only its five functions, sends only the SMS code and publishes only to demos-leads", async () => {
     const created = await fnArgs("Bff");
     expect(linkNames(created.link)).toEqual([
       ...stored("Bff"),
@@ -345,7 +345,7 @@ describe("Bff and PublicWeb behind the Router (ADR-0015 §3.1)", () => {
       ...["Leads", "SignupDispatch", "LeadNotice", "OriginVerifyKey", "GuestObjects"],
     ]);
     expect(invoked(created.link).sort()).toEqual(["InboundWhatsApp", "LeadNotice", "SignupDispatch", "SimMail", "WorldJanitor"]);
-    expect(created.permissions?.slice(1)).toEqual([leadsStatement("Bff", "LeadsData.arn"), cognitoStatement("Bff", "UserPool.arn"), signupRuntimeStatement("Runtime.arn"), ...SMS_PUBLISH_STATEMENTS]);
+    expect(created.permissions?.slice(1)).toEqual([leadsStatement("Bff", "LeadsData.arn"), cognitoStatement("Bff", "UserPool.arn"), signupRuntimeStatement("Runtime.arn"), ...SMS_PUBLISH_STATEMENTS, { actions: ["events:PutEvents"], resources: ["arn:aws:events:us-east-1:776805327629:event-bus/demos-leads"] }]);
   });
 
   it("PublicWeb: Runtime, AuditLog, Uploads and the origin key, nothing else", async () => {

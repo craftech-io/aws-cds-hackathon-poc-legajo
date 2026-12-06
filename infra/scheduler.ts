@@ -58,6 +58,7 @@
 
 import { CAPABILITIES, type LambdaName } from "./iam-capabilities";
 import { lateLinks, links } from "./late-links";
+import { LEAD_EVENTS_STATEMENTS } from "./lead-events-spec";
 import { signupGrants } from "./leads";
 import { simMail } from "./messaging-email";
 import { mockLinks, mockPermissions } from "./mocks";
@@ -212,7 +213,8 @@ export const worldJanitor = new sst.aws.Function("WorldJanitor", {
     [...storageLinks("WorldJanitor"), ...mockLinks("WorldJanitor"), Scheduler, SessionTokenKey, SeedOverrides, ...janitorSignup.link],
     lateLinks("scheduler", "agentcore", () => import("./agentcore"), SCHEDULER_LATE_LINKS.agentcore),
   ),
-  permissions: [...mockPermissions("WorldJanitor"), ...janitorSignup.permissions],
+  // LEAD_EVENTS: the sweep's finalized sign-ups publish `lead.registrado` (infra/lead-events-spec.ts).
+  permissions: [...mockPermissions("WorldJanitor"), ...janitorSignup.permissions, ...LEAD_EVENTS_STATEMENTS],
 });
 
 export const worldJanitorNightly = new sst.aws.Cron("WorldJanitorNightly", {
