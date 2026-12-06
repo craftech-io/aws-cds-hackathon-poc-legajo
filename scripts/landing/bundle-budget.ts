@@ -4,14 +4,16 @@
 // imports statically (followed through `import … from "./x.js"`, never through a dynamic `import()`,
 // which is how the console and the gallery's viewer load); none of those chunks may be the console's
 // (`console-routes-*` or a view's `View-*`). Budgets, gzip level 9: the app's own JavaScript (landing
-// and access) ≤ 93 KB; the third-party runtime, which packages/web/vite.config.ts puts in `vendor-*`
+// and access) ≤ 94 KB; the third-party runtime, which packages/web/vite.config.ts puts in `vendor-*`
 // chunks (React, zod, tRPC), ≤ 100 KB on its own cap; CSS ≤ 35 KB in total; the title font ≤ 45 KB on
 // disk. Exit 0 within budget, 1 over it, 2 without a build.
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 
-export const BUDGET_KB = { js: 93, vendor: 100, css: 35, font: 45 } as const;
+// `js` went from 93 to 94 KB on 2026-12-06: the legal versions the sign-up sends travel in the landing
+// chunk, and a privacy date different from the terms' one no longer compresses away (docs/landing-spec.md §5.3).
+export const BUDGET_KB = { js: 94, vendor: 100, css: 35, font: 45 } as const;
 
 const KB = 1024;
 const CONSOLE_CHUNK = /^(console-routes|View)-[\w-]+\.js$/;

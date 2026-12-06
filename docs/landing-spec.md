@@ -803,7 +803,7 @@ cuando son botones, enlaces del footer con padding); tipografía fluida con `cla
 | LCP | < 2,5 s en 4G lenta emulada (Lighthouse mobile, `simulate`) sobre `poc` | Lighthouse CI en el job de verificación post-deploy (no bloquea el deploy; falla el check de `qa`) |
 | CLS | < 0,05 | Idem |
 | INP | < 200 ms | Idem (TBT < 200 ms como proxy) |
-| JS propio de landing + acceso | ≤ 93 KB gzip: el chunk de entrada y lo que importa de forma estática, sin la consola (otro chunk) ni el runtime de terceros | `vite build` + script `scripts/landing/bundle-budget.ts` que falla por encima |
+| JS propio de landing + acceso | ≤ 94 KB gzip (93 KB hasta el 2026-12-06): el chunk de entrada y lo que importa de forma estática, sin la consola (otro chunk) ni el runtime de terceros | `vite build` + script `scripts/landing/bundle-budget.ts` que falla por encima |
 | JS de terceros que `/` descarga antes de pintar | ≤ 100 KB gzip: chunks `vendor-react` (React 19, `react-dom`, `scheduler`) y `vendor-data` (zod, tRPC), separados por `packages/web/vite.config.ts` | Idem (el script informa también el total de `/`) |
 | CSS total | ≤ 35 KB gzip | Idem |
 | Fuente | ≤ 45 KB (`latin` + `latin-ext`) | Idem |
@@ -815,7 +815,9 @@ unos 66 KB gzip y zod más tRPC unos 31 KB, así que ningún reparto de chunks d
 runtime. El presupuesto de 93 KB mide el código propio (el que crece con cada cambio de la landing y del acceso) y el
 runtime de terceros tiene su propio tope de 100 KB, que solo cambia con una actualización de dependencias. El medidor
 real de la experiencia sigue siendo el LCP de Lighthouse sobre `poc` de la fila de arriba. Al integrar A2: propio 82,4 KB,
-terceros 96,5 KB, total 179 KB gzip.
+terceros 96,5 KB, total 179 KB gzip. El 2026-12-06 el tope propio pasó de 93 a 94 KB: las versiones de los textos legales
+que manda el alta viajan en la portada, y la fecha nueva del aviso de privacidad (distinta de la de los términos) sumó
+11 bytes cuando quedaban 9.
 
 Reglas: el LCP es el `h1` del hero (texto), así que no depende de imágenes; el manifiesto se pide después del primer
 render (ya es así); nada de JS bloqueante en `<head>` salvo el módulo de Vite; `preload` solo de la fuente `latin`;
