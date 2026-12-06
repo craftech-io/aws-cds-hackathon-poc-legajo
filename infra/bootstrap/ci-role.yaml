@@ -191,6 +191,12 @@ Resources:
             Effect: Allow
             Action: sns:Publish
             NotResource: !Sub "arn:${AWS::Partition}:sns:*:*:*"
+          # The demos' shared bus of lead events (`demos-leads`, created by craftech/demos): it carries
+          # no `sst:app` tag of this app, so it is named here; infra/lead-events-spec.ts.
+          - Sid: SharedLeadEventsBus
+            Effect: Allow
+            Action: events:PutEvents
+            Resource: !Sub "arn:${AWS::Partition}:events:us-east-1:${AWS::AccountId}:event-bus/demos-leads"
           - Sid: SesSendAsThisApp
             Effect: Allow
             Action:

@@ -41,7 +41,8 @@ export type CapabilityName =
   | "MAIL_STATUS"
   | "GUEST_CLEANUP"
   | "QA_SIGNUP"
-  | "SEND_SMS";
+  | "SEND_SMS"
+  | "LEAD_EVENTS";
 
 export interface Capability {
   readonly actions: readonly string[];
@@ -69,6 +70,11 @@ export const CAPABILITIES: Readonly<Record<CapabilityName, Capability>> = {
   SEND_SMS: {
     actions: ["sns:Publish"],
     fence: "Resource * (SNS has no ARN for a phone number) with an explicit Deny of sns:Publish on arn:aws:sns:*:*:* (no topic); the boundary allows sns:Publish only with NotResource arn:aws:sns:*:*:* (infra/sms-spec.ts)",
+  },
+  // ---- The demos' shared bus of lead events (packages/shared/src/lead-events.ts) ----
+  LEAD_EVENTS: {
+    actions: ["events:PutEvents"],
+    fence: "only arn:aws:events:us-east-1:776805327629:event-bus/demos-leads (infra/lead-events-spec.ts); the boundary names that bus too (ci-role.yaml SharedLeadEventsBus)",
   },
   TIMERS: {
     actions: ["scheduler:CreateSchedule", "scheduler:UpdateSchedule", "scheduler:DeleteSchedule", "scheduler:GetSchedule", "iam:PassRole"],
@@ -249,7 +255,7 @@ export const LAMBDA_CAPABILITIES = {
     fence: "InvokeFunction only of SimMail",
   },
   Bff: {
-    capabilities: ["MOCK_PLATFORM", "WORLDS", "LEADS", "SIGNUP_ADMIN", "SIGNUP_DISPATCH", "LEAD_NOTICE", "SEND_SMS"],
+    capabilities: ["MOCK_PLATFORM", "WORLDS", "LEADS", "SIGNUP_ADMIN", "SIGNUP_DISPATCH", "LEAD_NOTICE", "SEND_SMS", "LEAD_EVENTS"],
     tables: { Firms: "write", Parties: "write", Operations: "write", Conversations: "write", AuditLog: "write", Runtime: "write", LegajoMetrics: "write", Reference: "read" },
     buckets: { Documents: "read", Media: "write" },
     actions: ["sqs:SendMessage", "lambda:InvokeFunction"],
@@ -263,7 +269,7 @@ export const LAMBDA_CAPABILITIES = {
       "Leads GetItem, UpdateItem and DeleteItem of SIGNUP# only (never writes a lead); Runtime never linked whole: name-only RuntimeKeys plus GetItem/UpdateItem with dynamodb:LeadingKeys MAILSTATUS#*, MAILBREAKER, RL#START#* (leads-spec.ts RUNTIME_KEY_FENCES); the app's user pool ARN, AdminDeleteUser only of UNCONFIRMED users without groups (fenced in code); no InvokeFunction of LeadNotice; invoked asynchronously only by Bff, no retries, reserved concurrency 2",
   },
   WorldJanitor: {
-    capabilities: ["WORLDS", "LEADS", "SIGNUP_ADMIN", "LEAD_NOTICE", "GUEST_CLEANUP"],
+    capabilities: ["WORLDS", "LEADS", "SIGNUP_ADMIN", "LEAD_NOTICE", "GUEST_CLEANUP", "LEAD_EVENTS"],
   },
   AuthPreToken: {
     capabilities: [],

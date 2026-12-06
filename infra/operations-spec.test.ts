@@ -334,7 +334,7 @@ describe("WorldJanitor", () => {
     const janitor = await fnArgs("WorldJanitor");
     expect(janitor).toMatchObject({ handler: "packages/bff/src/handlers/world-janitor.handler", timeout: "720 seconds" });
     const { cognitoStatement, leadsStatement } = await vi.importActual<typeof import("./leads-spec")>("./leads-spec");
-    expect(janitor.permissions).toEqual([fake.platformStatement, leadsStatement("WorldJanitor", "LeadsData.arn"), cognitoStatement("WorldJanitor", "UserPool.arn")]);
+    expect(janitor.permissions).toEqual([fake.platformStatement, leadsStatement("WorldJanitor", "LeadsData.arn"), cognitoStatement("WorldJanitor", "UserPool.arn"), { actions: ["events:PutEvents"], resources: ["arn:aws:events:us-east-1:776805327629:event-bus/demos-leads"] }]);
     expect(linkNames(janitor.link)).toEqual([
       ...stored("WorldJanitor"),
       ...["Platform", "Scheduler", "SessionTokenKey", "SeedOverrides", "Leads", "LeadNotice", "Auth", "GuestObjects", "Agent"],
