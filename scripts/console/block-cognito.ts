@@ -13,12 +13,21 @@ import {
 import { authConfig } from "@legajo/bff/auth/config";
 import { tableClient } from "@legajo/bff/connector/index";
 import { awsClientConfig } from "@legajo/bff/lib/clients";
+import { eventBridgeLeadEvents } from "@legajo/bff/leads/events";
+import { createLogger } from "@legajo/bff/lib/log";
 import { createPhoneStore } from "@legajo/bff/phone-verification/store";
 import type { BlockAccount, BlockDeps } from "./block";
 
 const COGNITO_TIMEOUTS = { requestTimeoutMs: 5_000, connectionTimeoutMs: 2_000, maxAttempts: 4 };
 
 type Attributes = ReadonlyArray<{ readonly Name?: string; readonly Value?: string }> | undefined;
+
+function accountOf(username: string, attributes: Attributes): BlockAccount {
+  const value = (name: string) => attributes?.find((attribute) => attribute.Name === name)?.Value;
+  const email = value("email")?.toLowerCase();
+  const firmId = value("custom:firmId");
+  return { username, sub: subOf(attributes), ...(email === undefined ? {} : { email }), ...(firmId === undefined ? {} : { firmId }) };
+}
 
 function subOf(attributes: Attributes): string {
   const sub = attributes?.find((attribute) => attribute.Name === "sub")?.Value;
@@ -34,7 +43,7 @@ export function cognitoBlockDeps(): BlockDeps {
   async function byUsername(username: string): Promise<BlockAccount[]> {
     try {
       const user = await client.send(new AdminGetUserCommand({ UserPoolId, Username: username }));
-      return [{ username: user.Username ?? username, sub: subOf(user.UserAttributes) }];
+      return [accountOf(user.Username ?? username, user.UserAttributes)];
     } catch (error) {
       if (error instanceof UserNotFoundException) return [];
       throw error;
@@ -45,7 +54,7 @@ export function cognitoBlockDeps(): BlockDeps {
     // planBlock refuses whitespace; a quote would end the filter's string, so it is refused here too.
     if (email.includes('"') || email.includes("\\")) throw new RangeError("--account has characters an address does not");
     const found = await client.send(new ListUsersCommand({ UserPoolId, Filter: `email = "${email}"` }));
-    return (found.Users ?? []).flatMap((user) => (user.Username === undefined ? [] : [{ username: user.Username, sub: subOf(user.Attributes) }]));
+    return (found.Users ?? []).flatMap((user) => (user.Username === undefined ? [] : [accountOf(user.Username, user.Attributes)]));
   }
 
   return {
@@ -60,6 +69,8 @@ export function cognitoBlockDeps(): BlockDeps {
       await client.send(new AdminUserGlobalSignOutCommand({ UserPoolId, Username: username }));
     },
     phones: createPhoneStore(tableClient()),
+    leadEvents: eventBridgeLeadEvents(),
+    log: createLogger({ bindings: { service: "console-block" } }),
     now: () => new Date(),
     report: (line) => process.stdout.write(`console:block: ${line}\n`),
   };

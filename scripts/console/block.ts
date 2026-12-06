@@ -12,8 +12,16 @@
 // of the second factor and the SMS code in flight are deleted. Unblocking enables the user again and
 // lifts the mark; the account signs in and passes the SMS code like any other. No procedure of the web
 // sets or lifts the mark. The terminal shows usernames and counts, never an address.
+//
+// Each account of the public sign-up also publishes `cuenta.bloqueada` or `cuenta.desbloqueada` to the
+// demos' shared bus of lead events (packages/bff/src/leads/events.ts), best effort: a failure is one
+// line and the block stands. Never for staff and reserved guests (they carry `custom:firmId`), automation
+// accounts, nor Craftech's or SES's simulator addresses.
 import { resolve } from "node:path";
+import { type LeadEventSender, publishLeadEvent } from "@legajo/bff/leads/events";
+import type { Logger } from "@legajo/bff/lib/log";
 import type { PhoneStore } from "@legajo/bff/phone-verification/store";
+import { LEAD_EVENT_DEMO } from "@legajo/shared/lead-events";
 import { parseFlags } from "../channels/cli-args";
 
 export const STAGE = "poc";
@@ -42,6 +50,10 @@ export function planBlock(argv: readonly string[]): BlockPlan {
 export interface BlockAccount {
   readonly username: string;
   readonly sub: string;
+  /** The account's email, lower-cased, when Cognito has one. */
+  readonly email?: string;
+  /** `custom:firmId`: staff and reserved guests have one; a public guest never does. */
+  readonly firmId?: string;
 }
 
 /** What the script needs of Cognito and of `Leads`; block-cognito.ts talks to the real ones. */
@@ -52,9 +64,18 @@ export interface BlockDeps {
   enableUser(username: string): Promise<void>;
   /** Revokes every refresh token of the user: no session of it gets a new id token. */
   signOutEverywhere(username: string): Promise<void>;
-  readonly phones: Pick<PhoneStore, "setBlocked" | "endAllSessions">;
+  readonly phones: Pick<PhoneStore, "setBlocked" | "endAllSessions" | "getAccount">;
+  readonly leadEvents: LeadEventSender;
+  readonly log: Logger;
   now(): Date;
   report(line: string): void;
+}
+
+/** The lead event of a block or an unblock, for an account of the public sign-up only. */
+async function publishState(deps: BlockDeps, account: BlockAccount, type: "cuenta.bloqueada" | "cuenta.desbloqueada"): Promise<void> {
+  if (account.email === undefined || account.firmId !== undefined) return;
+  if ((await deps.phones.getAccount(account.sub))?.automation !== undefined) return;
+  await publishLeadEvent(deps.leadEvents, { type, detail: { version: 1, demo: LEAD_EVENT_DEMO, cuentaId: account.sub, email: account.email, ocurrioEn: deps.now().toISOString() } }, deps.log);
 }
 
 export async function runBlock(plan: BlockPlan, deps: BlockDeps): Promise<number> {
@@ -67,10 +88,12 @@ export async function runBlock(plan: BlockPlan, deps: BlockDeps): Promise<number
       await deps.disableUser(account.username);
       await deps.signOutEverywhere(account.username);
       const ended = await deps.phones.endAllSessions(account.sub);
+      await publishState(deps, account, "cuenta.bloqueada");
       deps.report(`blocked ${account.username} (disabled, signed out, ${ended} phone session item(s) deleted)`);
     } else {
       await deps.enableUser(account.username);
       await deps.phones.setBlocked(account.sub, false, deps.now());
+      await publishState(deps, account, "cuenta.desbloqueada");
       deps.report(`unblocked ${account.username} (enabled; the next sign-in asks for the SMS code)`);
     }
   }
